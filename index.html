@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Chapter For Adshaya</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: #d4af37;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 650px;
+    width: 92%;
+    margin: 35px auto;
+    padding: 35px 22px;
+    border: 1px solid #8c7028;
+    text-align: center;
+    box-shadow: 0 0 25px #d4af3720;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+
+.top {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #888;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 29px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    color: #d4af37;
+    text-shadow: 0 0 15px #d4af3740;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.line {
+    width: 80%;
+    height: 2px;
+    background: #d4af37;
+    margin: 27px auto;
+}
+
+/* INTRODUCTION */
+
+.introduction {
+    padding: 25px 15px;
+    border: 1px solid #252525;
+    background: #0b0b0b;
+    margin-bottom: 30px;
+}
+
+.introduction p {
+    color: #ddd;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.introduction .highlight {
+    color: #d4af37;
+    font-style: italic;
+    font-size: 17px;
+}
+
+/* BUTTON */
+
+button {
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    padding: 14px 25px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: #d4af37;
+    color: #000;
+    box-shadow: 0 0 20px #d4af37;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* SCREENS */
+
+#envelopeScreen {
+    display: none;
+    padding-top: 25px;
+}
+
+/* ENVELOPE */
+
+.envelope-wrapper {
+    width: 300px;
+    max-width: 85vw;
+    height: 200px;
+    margin: 65px auto 35px;
+    position: relative;
+    perspective: 1000px;
+}
+
+/* ENVELOPE BODY */
+
+.envelope {
+    position: absolute;
+    inset: 0;
+    background: #b58a32;
+    border-radius: 4px;
+    z-index: 2;
+    box-shadow: 0 8px 30px #d4af3730;
+}
+
+/* ENVELOPE POCKET */
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #d1a347;
+    clip-path: polygon(
+        0 0,
+        50% 65%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    z-index: 4;
+}
+
+/* ENVELOPE FLAP */
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #e0b64e;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    top: 0;
+    left: 0;
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 5;
+}
+
+/* LETTER */
+
+.letter {
+    position: absolute;
+    bottom: 8px;
+    left: 5%;
+    width: 90%;
+    height: 175px;
+    background: #f8f1df;
+    color: #29251c;
+    border-radius: 3px;
+    z-index: 1;
+    padding: 15px;
+    overflow: hidden;
+}
+
+/* LETTER ANIMATION */
+
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope-wrapper.open .letter {
+    animation: letterRise 1.5s ease 0.8s forwards;
+    z-index: 6;
+}
+
+@keyframes letterRise {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-155px);
+    }
+
+}
+
+/* LETTER CONTENT */
+
+.letter-content {
+    opacity: 0;
+    transition: opacity 1s ease;
+    transition-delay: 1.8s;
+}
+
+.envelope-wrapper.open .letter-content {
+    opacity: 1;
+}
+
+.letter-title {
+    font-size: 19px;
+    color: #9a7220;
+    margin-bottom: 12px;
+}
+
+.letter-text {
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: left;
+    color: #29251c;
+}
+
+.letter-sign {
+    text-align: center;
+    color: #9a7220;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* FINAL NOTE */
+
+.final-note {
+    color: #d4af37;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 35px;
+    font-size: 10px;
+    color: #666;
+    letter-spacing: 3px;
+}
+
+/* MOBILE */
+
+@media(max-width: 400px) {
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .introduction p {
+        font-size: 14px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
+
+<div class="container" id="mainScreen">
+
+    <div class="top">
+        A SMALL MESSAGE • FROM THE PAST
+    </div>
+
+    <h1>FOR ADSHAYA</h1>
+
+    <div class="subtitle">
+        SOME CONVERSATIONS DESERVE A SECOND CHANCE
+    </div>
+
+    <div class="line"></div>
+
+    <!-- EMOTIONAL INTRODUCTION -->
+
+    <div class="introduction">
+
+        <p class="highlight">
+            "Sometimes, the longest silence comes
+            between people who once had so much to talk about."
+        </p>
+
+        <br>
+
+        <p>
+            Time passes, life changes, and conversations
+            become memories.
+        </p>
+
+        <br>
+
+        <p>
+            But today, here's a little message
+            from someone you haven't heard from
+            in a while.
+        </p>
+
+    </div>
+
+    <button onclick="decodeMessage()">
+        A LITTLE SURPRISE FOR YOU →
+    </button>
+
+    <div class="footer">
+        A MESSAGE • JUST FOR YOU • 2026
+    </div>
+
+</div>
+
+
+<!-- ENVELOPE SCREEN -->
+
+<div class="container" id="envelopeScreen">
+
+    <div class="top">
+        MESSAGE UNLOCKED SUCCESSFULLY
+    </div>
+
+    <h1>ONE LITTLE SURPRISE</h1>
+
+    <div class="subtitle">
+        THERE IS SOMETHING INSIDE FOR YOU
+    </div>
+
+    <div class="line"></div>
+
+    <div class="envelope-wrapper" id="envelope">
+
+        <!-- LETTER -->
+
+        <div class="letter">
+
+            <div class="letter-content">
+
+                <div class="letter-title">
+                    Heyyy Adshaya! ✨
+                </div>
+
+                <div class="letter-text">
+
+                    It's been a really long time since
+                    we had a proper conversation, hasn't it?
+                    Funny how time passes, life gets busy,
+                    and people who once talked regularly
+                    slowly become distant.
+
+                    <br><br>
+
+                    I don't know how things have changed
+                    in your life since we last talked.
+                    Maybe there are new stories, new
+                    experiences, and lots of unexpected
+                    memories. But I genuinely hope
+                    everything is going well for you.
+
+                    <br><br>
+
+                    Sometimes, without any particular
+                    reason, old friends just cross our
+                    minds. Today was one of those moments.
+                    So I thought, why not send a little
+                    message instead of just remembering
+                    old conversations?
+
+                    <br><br>
+
+                    This isn't a special occasion, and
+                    there's no hidden reason behind it.
+                    It's simply an old friend trying
+                    to restart a conversation that
+                    paused somewhere along the way.
+
+                    <br><br>
+
+                    Anyway, Adshaya, how have you been?
+                    What's happening in your life these
+                    days? It's been so long that we
+                    probably have plenty of updates
+                    to share.
+
+                    <div class="letter-sign">
+
+                        Some conversations pause.<br>
+                        But they don't always have to end. 💛
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ENVELOPE BODY -->
+
+        <div class="envelope"></div>
+
+        <!-- ENVELOPE FLAP -->
+
+        <div class="flap"></div>
+
+    </div>
+
+    <button id="openBtn" onclick="openEnvelope()">
+        OPEN THE LETTER →
+    </button>
+
+    <div class="final-note">
+        A LITTLE MEMORY FROM THE PAST
+    </div>
+
+    <div class="footer">
+        END OF AN OLD CHAPTER • BEGINNING OF A NEW ONE
+    </div>
+
+</div>
+
+
+<script>
+
+/* DECODE MESSAGE */
+
+function decodeMessage() {
+
+    document.getElementById("mainScreen").style.display = "none";
+
+    document.getElementById("envelopeScreen").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* OPEN ENVELOPE */
+
+function openEnvelope() {
+
+    const envelope = document.getElementById("envelope");
+
+    const button = document.getElementById("openBtn");
+
+    if (envelope.classList.contains("open")) {
+        return;
+    }
+
+    envelope.classList.add("open");
+
+    button.style.display = "none";
+
+    setTimeout(function() {
+
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: "smooth"
+        });
+
+    }, 2500);
+
+}
+
+</script>
+
+</body>
+</html>
