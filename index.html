@@ -1,13 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
+<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Happy Birthday Adshaya</title>
-
-<style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Happy Birthday Adshaya</title><style>
 
 * {
     margin: 0;
@@ -32,7 +25,8 @@ body {
     padding: 35px 22px;
     border: 1px solid #8c7028;
     text-align: center;
-    box-shadow: 0 0 25px #d4af3720;
+    box-shadow: 0 0 25px #d4af3720,
+                inset 0 0 15px #00ff8808;
     animation: appear 1.5s ease;
 }
 
@@ -65,6 +59,13 @@ h1 {
     text-shadow: 0 0 15px #d4af3740;
 }
 
+/* GREEN ACCENTS */
+
+.green-text {
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff8850;
+}
+
 .subtitle {
     font-size: 11px;
     letter-spacing: 2px;
@@ -75,8 +76,16 @@ h1 {
 .line {
     width: 80%;
     height: 2px;
-    background: #d4af37;
+    background: linear-gradient(
+        90deg,
+        #d4af37 0%,
+        #d4af37 43%,
+        #00ff88 50%,
+        #d4af37 57%,
+        #d4af37 100%
+    );
     margin: 27px auto;
+    box-shadow: 0 0 7px #00ff8825;
 }
 
 /* INTRODUCTION */
@@ -116,7 +125,8 @@ button {
 button:hover {
     background: #d4af37;
     color: #000;
-    box-shadow: 0 0 20px #d4af37;
+    box-shadow: 0 0 15px #d4af37,
+                0 0 8px #00ff8860;
 }
 
 button:active {
@@ -149,7 +159,8 @@ button:active {
     background: #b58a32;
     border-radius: 4px;
     z-index: 2;
-    box-shadow: 0 8px 30px #d4af3730;
+    box-shadow: 0 8px 30px #d4af3730,
+                0 0 8px #00ff8815;
 }
 
 /* ENVELOPE POCKET */
@@ -236,15 +247,17 @@ button:active {
     opacity: 1;
 }
 
+/* REDUCED LETTER FONT SIZES */
+
 .letter-title {
-    font-size: 19px;
+    font-size: 15px;
     color: #9a7220;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .letter-text {
-    font-size: 13px;
-    line-height: 1.8;
+    font-size: 9px;
+    line-height: 1.4;
     text-align: left;
     color: #29251c;
 }
@@ -252,8 +265,9 @@ button:active {
 .letter-sign {
     text-align: center;
     color: #9a7220;
-    margin-top: 15px;
-    font-size: 14px;
+    margin-top: 8px;
+    font-size: 10px;
+    line-height: 1.3;
 }
 
 /* FINAL NOTE */
@@ -264,6 +278,7 @@ button:active {
     letter-spacing: 2px;
     margin-top: 25px;
     line-height: 1.8;
+    text-shadow: 0 0 8px #00ff8815;
 }
 
 /* FOOTER */
@@ -293,185 +308,134 @@ button:active {
 
 }
 
-</style>
-</head>
+</style></head><body><!-- FIRST SCREEN --><div class="container" id="mainScreen"><div class="top">
+    A SPECIAL DAY • A SPECIAL MESSAGE
+</div>
 
-<body>
+<h1>HAPPY BIRTHDAY <span class="green-text">ADSHAYA</span></h1>
 
-<!-- FIRST SCREEN -->
+<div class="subtitle">
+    TODAY IS ALL ABOUT YOU ✨
+</div>
 
-<div class="container" id="mainScreen">
+<div class="line"></div>
 
-    <div class="top">
-        A SPECIAL DAY • A SPECIAL MESSAGE
-    </div>
+<!-- BIRTHDAY INTRODUCTION -->
 
-    <h1>HAPPY BIRTHDAY ADSHAYA</h1>
+<div class="introduction">
 
-    <div class="subtitle">
-        TODAY IS ALL ABOUT YOU ✨
-    </div>
+    <p class="highlight">
+        "Some days are special, but some people
+        make those days even more special."
+    </p>
 
-    <div class="line"></div>
+    <br>
 
-    <!-- BIRTHDAY INTRODUCTION -->
+    <p>
+        Today is your day, Adshaya! 🎂
+    </p>
 
-    <div class="introduction">
+    <br>
 
-        <p class="highlight">
-            "Some days are special, but some people
-            make those days even more special."
-        </p>
+    <p>
+        I wanted to make something a little
+        different instead of sending an ordinary
+        birthday wish.
+    </p>
 
-        <br>
+    <br>
 
-        <p>
-            Today is your day, Adshaya! 🎂
-        </p>
-
-        <br>
-
-        <p>
-            I wanted to make something a little
-            different instead of sending an ordinary
-            birthday wish.
-        </p>
-
-        <br>
-
-        <p>
-            So here's a tiny surprise,
-            made especially for you. 💛
-        </p>
-
-    </div>
-
-    <button onclick="decodeMessage()">
-        OPEN YOUR BIRTHDAY SURPRISE →
-    </button>
-
-    <div class="footer">
-        A LITTLE GIFT • MADE WITH WISHES • 2026
-    </div>
+    <p>
+        So here's a tiny
+        <span class="green-text">surprise</span>,
+        made especially for you. 💛
+    </p>
 
 </div>
 
+<button onclick="decodeMessage()">
+    OPEN YOUR BIRTHDAY SURPRISE →
+</button>
 
-<!-- ENVELOPE SCREEN -->
+<div class="footer">
+    A LITTLE GIFT • MADE WITH WISHES • 2026
+</div>
 
-<div class="container" id="envelopeScreen">
+</div><!-- ENVELOPE SCREEN --><div class="container" id="envelopeScreen"><div class="top">
+    YOUR BIRTHDAY SURPRISE IS HERE
+</div>
 
-    <div class="top">
-        YOUR BIRTHDAY SURPRISE IS HERE
-    </div>
+<h1>A BIRTHDAY LETTER</h1>
 
-    <h1>A BIRTHDAY LETTER</h1>
+<div class="subtitle">
+    THERE IS SOMETHING SPECIAL INSIDE FOR YOU
+</div>
 
-    <div class="subtitle">
-        THERE IS SOMETHING SPECIAL INSIDE FOR YOU
-    </div>
+<div class="line"></div>
 
-    <div class="line"></div>
+<div class="envelope-wrapper" id="envelope">
 
-    <div class="envelope-wrapper" id="envelope">
+    <!-- LETTER -->
 
-        <!-- LETTER -->
+    <div class="letter">
 
-        <div class="letter">
+        <div class="letter-content">
 
-            <div class="letter-content">
+            <div class="letter-title">
+            , <span class="green-text">Happy Birthday Adshayahhh </span>! 🎂💛
+            </div>
 
-                <div class="letter-title">
-                    Happy Birthday, Adshaya! 🎂💛
-                </div>
+            <div class="letter-text">
 
-                <div class="letter-text">
+                First of all, a very happy birthday
+                to you!
 
-                    First of all, a very happy birthday
-                    to you!
+                <br><br>
 
-                    <br><br>
-
-                    It's been quite a long time since
-                    we had a proper conversation.
-                    Life has taken us in different
-                    directions, and many things might
-                    have changed since then.
-
-                    <br><br>
-
-                    But today, I didn't want to miss
-                    the chance to wish you something
-                    special.
-
-                    <br><br>
-
-                    I hope this new chapter of your
-                    life brings you happiness,
-                    beautiful memories, exciting
-                    opportunities, and countless
-                    reasons to smile.
-
-                    <br><br>
-
-                    May all your little dreams slowly
-                    turn into beautiful realities.
-                    Keep being yourself, keep smiling,
-                    and enjoy every moment of your
-                    special day.
-
-                    <br><br>
-
-                    And yes, even though this message
-                    comes after a long silence,
-                    I genuinely hope your birthday
-                    is as wonderful as you deserve.
-
-                    <br><br>
-
-                    Once again, HAPPY BIRTHDAY,
-                    ADSHAYA! 🎂✨
-
-                    <div class="letter-sign">
-
-                        Some wishes are sent with words.<br>
-                        This one comes with a little story
-                        of its own. 💛
-
-                    </div>
-
-                </div>
+                It's been quite a long time since
+                we had a proper conversation.
+                Life has taken us in different
+                directions, and many things might
+                have changed since then.
+                <br><br>
+                But today, I didn't want to miss
+                the chance to wish you something
+                special.🎂✨
+                
+                
 
             </div>
 
         </div>
 
-        <!-- ENVELOPE BODY -->
-
-        <div class="envelope"></div>
-
-        <!-- ENVELOPE FLAP -->
-
-        <div class="flap"></div>
-
     </div>
 
-    <button id="openBtn" onclick="openEnvelope()">
-        OPEN YOUR BIRTHDAY LETTER →
-    </button>
+    <!-- ENVELOPE BODY -->
 
-    <div class="final-note">
-        A LITTLE SURPRISE • JUST FOR YOU
-    </div>
+    <div class="envelope"></div>
 
-    <div class="footer">
-        ANOTHER YEAR • ANOTHER BEAUTIFUL CHAPTER
-    </div>
+    <!-- ENVELOPE FLAP -->
+
+    <div class="flap"></div>
 
 </div>
 
+<button id="openBtn" onclick="openEnvelope()">
+    OPEN YOUR BIRTHDAY LETTER →
+</button>
 
-<script>
+<div class="final-note">
+    A LITTLE SURPRISE • JUST FOR YOU
+</div>
+
+<div class="footer">
+     I HOPE YOU HAVE A GREAT DAY 
+     <br>
+PLEASE CONCENTRATE ON YOUR STUDIES AND HAVE A GREAT LIFE AHEAD
+</br>
+</div>
+
+</div><script>
 
 /* DECODE MESSAGE */
 
@@ -516,7 +480,5 @@ function openEnvelope() {
 
 }
 
-</script>
-
-</body>
+</script></body>
 </html>
